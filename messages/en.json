@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "WasteLog",
+    "tagline": "Bio-medical waste register for hospitals and clinics"
+  },
+  "home": {
+    "status": "The app is installed. Sign-in and data entry are not built yet.",
+    "health": "Check system health"
+  }
+}

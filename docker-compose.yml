@@ -1,0 +1,48 @@
+name: wastelog
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wastelog
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: wastelog
+    # Reachable from this PC only, for development tools.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5450}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wastelog -d wastelog"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://wastelog:${POSTGRES_PASSWORD:-change-me}@db:5432/wastelog
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      APP_URL: ${APP_URL:-http://localhost:3010}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+    ports:
+      - "3010:3010"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3010/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  db-data:

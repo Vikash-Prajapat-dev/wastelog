@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  OFFICER
+  WARD
+  COLLECTOR
+}
+
+enum WardKind {
+  WARD
+  OT
+  LAB
+  LAUNDRY
+  KITCHEN
+  OTHER
+}
+
+enum CategoryCode {
+  YELLOW
+  RED
+  WHITE
+  BLUE
+  GENERAL
+}
+
+enum IncidentKind {
+  NEEDLE_STICK
+  SHARPS_INJURY
+  SPILL
+  MIXING_ERROR
+  OTHER
+}
+
+model Hospital {
+  id              String    @id @default(cuid())
+  name            String
+  address         String
+  beds            Int
+  authorisationNo String?   @map("authorisation_no")
+  authValidTo     DateTime? @map("auth_valid_to") @db.Date
+  cbwtfName       String?   @map("cbwtf_name")
+  cbwtfContact    String?   @map("cbwtf_contact")
+  settings        Json      @default("{\"storageLimitHours\": 48, \"retentionYears\": 5}")
+
+  @@map("hospital")
+}
+
+model User {
+  id           String  @id @default(cuid())
+  name         String
+  phone        String  @unique
+  passwordHash String  @map("password_hash")
+  role         Role
+  wardId       String? @map("ward_id")
+  active       Boolean @default(true)
+
+  ward              Ward?             @relation(fields: [wardId], references: [id])
+  entries           WasteEntry[]
+  storageSnapshots  StorageSnapshot[]
+  signedPickups     Pickup[]
+  reportedIncidents Incident[]
+  auditLogs         AuditLog[]
+
+  @@map("users")
+}
+
+model Ward {
+  id     String   @id @default(cuid())
+  name   String   @unique
+  kind   WardKind
+  qrCode String   @unique @map("qr_code")
+  active Boolean  @default(true)
+
+  users     User[]
+  entries   WasteEntry[]
+  incidents Incident[]
+
+  @@map("wards")
+}
+
+model Category {
+  id      String       @id @default(cuid())
+  code    CategoryCode @unique
+  labelEn String       @map("label_en")
+  labelHi String       @map("label_hi")
+  colour  String
+  active  Boolean      @default(true)
+
+  entries          WasteEntry[]
+  storageSnapshots StorageSnapshot[]
+  pickupLines      PickupLine[]
+
+  @@map("categories")
+}
+
+/// Append-only. The database rejects UPDATE and DELETE (see the init migration).
+model WasteEntry {
+  id               String   @id @default(cuid())
+  wardId           String   @map("ward_id")
+  categoryId       String   @map("category_id")
+  grams            Int
+  bags             Int
+  at               DateTime @db.Timestamptz(3)
+  enteredById      String   @map("entered_by")
+  correctsEntryId  String?  @unique @map("corrects_entry_id")
+  correctionReason String?  @map("correction_reason")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  ward         Ward        @relation(fields: [wardId], references: [id])
+  category     Category    @relation(fields: [categoryId], references: [id])
+  enteredBy    User        @relation(fields: [enteredById], references: [id])
+  correctsEntry WasteEntry? @relation("Correction", fields: [correctsEntryId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  correctedBy   WasteEntry? @relation("Correction")
+
+  @@index([at])
+  @@index([wardId, at])
+  @@map("waste_entries")
+}
+
+model StorageSnapshot {
+  id           String   @id @default(cuid())
+  date         DateTime @db.Date
+  categoryId   String   @map("category_id")
+  gramsStored  Int      @map("grams_stored")
+  recordedById String   @map("recorded_by")
+
+  category   Category @relation(fields: [categoryId], references: [id])
+  recordedBy User     @relation(fields: [recordedById], references: [id])
+
+  @@index([date, categoryId])
+  @@map("storage_snapshots")
+}
+
+model Pickup {
+  id            String   @id @default(cuid())
+  dateTime      DateTime @map("date_time") @db.Timestamptz(3)
+  vehicleNo     String   @map("vehicle_no")
+  driverName    String   @map("driver_name")
+  collectorName String   @map("collector_name")
+  signedById    String   @map("signed_by")
+  notes         String?
+
+  signedBy User         @relation(fields: [signedById], references: [id])
+  lines    PickupLine[]
+
+  @@index([dateTime])
+  @@map("pickups")
+}
+
+model PickupLine {
+  id             String @id @default(cuid())
+  pickupId       String @map("pickup_id")
+  categoryId     String @map("category_id")
+  gramsCollected Int    @map("grams_collected")
+
+  pickup   Pickup   @relation(fields: [pickupId], references: [id])
+  category Category @relation(fields: [categoryId], references: [id])
+
+  @@unique([pickupId, categoryId])
+  @@map("pickup_lines")
+}
+
+model Incident {
+  id           String       @id @default(cuid())
+  at           DateTime     @db.Timestamptz(3)
+  wardId       String?      @map("ward_id")
+  kind         IncidentKind
+  staffRef     String?      @map("staff_ref")
+  description  String
+  actionTaken  String       @map("action_taken")
+  reportedById String       @map("reported_by")
+
+  ward       Ward? @relation(fields: [wardId], references: [id])
+  reportedBy User  @relation(fields: [reportedById], references: [id])
+
+  @@index([at])
+  @@map("incidents")
+}
+
+model Training {
+  id             String   @id @default(cuid())
+  date           DateTime @db.Date
+  topic          String
+  trainer        String
+  attendeesCount Int      @map("attendees_count")
+  notes          String?
+
+  @@index([date])
+  @@map("trainings")
+}
+
+model AnnualReportData {
+  id              String    @id @default(cuid())
+  year            Int       @unique
+  treatmentJson   Json      @default("{}") @map("treatment_json")
+  recyclablesJson Json      @default("{}") @map("recyclables_json")
+  otherJson       Json      @default("{}") @map("other_json")
+  certifiedBy     String?   @map("certified_by")
+  certifiedOn     DateTime? @map("certified_on") @db.Date
+
+  @@map("annual_report_data")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?  @map("actor_user_id")
+  action      String
+  entity      String
+  entityId    String?  @map("entity_id")
+  at          DateTime @default(now()) @db.Timestamptz(3)
+  ip          String?
+  meta        Json?
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([at])
+  @@map("audit_log")
+}
