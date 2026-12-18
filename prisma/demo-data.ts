@@ -1,20 +1,10 @@
 // Invented demo data. Pure functions only, so the output can be unit tested.
 
-export type CategoryCode = "YELLOW" | "RED" | "WHITE" | "BLUE" | "GENERAL";
-export type WardKind = "WARD" | "OT" | "LAB" | "LAUNDRY" | "KITCHEN" | "OTHER";
+import { DEFAULT_CATEGORIES, type CategoryCode } from "./default-categories";
 
-export const DEMO_CATEGORIES: ReadonlyArray<{
-  code: CategoryCode;
-  labelEn: string;
-  labelHi: string;
-  colour: string;
-}> = [
-  { code: "YELLOW", labelEn: "Yellow", labelHi: "पीला", colour: "#FACC15" },
-  { code: "RED", labelEn: "Red", labelHi: "लाल", colour: "#DC2626" },
-  { code: "WHITE", labelEn: "White (sharps)", labelHi: "सफ़ेद (नुकीला)", colour: "#F9FAFB" },
-  { code: "BLUE", labelEn: "Blue (glass)", labelHi: "नीला (काँच)", colour: "#2563EB" },
-  { code: "GENERAL", labelEn: "General solid waste", labelHi: "सामान्य ठोस कचरा", colour: "#6B7280" },
-];
+export type { CategoryCode };
+
+export type WardKind = "WARD" | "OT" | "LAB" | "LAUNDRY" | "KITCHEN" | "OTHER";
 
 /** Average grams per day for each category a waste point produces. */
 export const DEMO_WARDS: ReadonlyArray<{
@@ -118,7 +108,7 @@ export function buildDemoActivity(now: Date): { entries: DemoEntry[]; pickups: D
     const dayStart = firstDay + day * DAY_MS;
 
     DEMO_WARDS.forEach((ward, wardIndex) => {
-      for (const { code } of DEMO_CATEGORIES) {
+      for (const { code } of DEFAULT_CATEGORIES) {
         const base = ward.daily[code];
         if (base === undefined) continue;
 

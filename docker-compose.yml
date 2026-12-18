@@ -33,6 +33,8 @@ services:
       SEED_PASSWORD: ${SEED_PASSWORD:-}
     ports:
       - "3010:3010"
+    volumes:
+      - app-data:/data
     healthcheck:
       test:
         - CMD
@@ -46,3 +48,4 @@ services:
 
 volumes:
   db-data:
+  app-data:

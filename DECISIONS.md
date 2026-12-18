@@ -28,3 +28,28 @@ Points the spec left open, and what was chosen.
 - **Versions.** Prisma 6 and TypeScript 5: newer majors exist, but these work with
   Next.js 15 without extra setup.
 - **Auth.js and Playwright** are installed in the phases that first use them.
+
+## Phase 2
+
+- **First-run setup screen** (agreed with the owner). A real hospital creates its
+  profile and first admin at `/setup`; the seed is for demos only. The screen is
+  open to anyone on the network until it is completed, so do it right after
+  install. It is off when `DEMO_MODE=true`.
+- **One hospital per installation**, enforced by a unique index.
+- **Session signing key.** If `AUTH_SECRET` is empty, the app container creates one
+  on first start and keeps it in the `app-data` volume.
+- **Cookies are `Secure` only over HTTPS.** A hospital LAN install runs on plain
+  HTTP, where a `Secure` cookie would stop sign-in. Use HTTPS if the network is
+  shared with the public.
+- **Sessions last 12 hours.** Role, active flag and password reset are checked
+  against the database on every request.
+- **Failed sign-ins:** 5 per phone number locks that number for 15 minutes. The
+  count is in memory and clears on restart. Sign-in goes through Auth.js, which
+  reports this to the form as an error code, not as HTTP 429.
+- **Passwords:** 8 characters or more, at most 72 bytes. Only an admin can change
+  them, from the Users screen.
+- **Categories** cannot be added or deleted, only relabelled, recoloured or
+  switched off, so there is no `POST /api/admin/categories`.
+- **Wards and users are deactivated, never deleted**, so old records keep their names.
+- **Admin changes are written to the audit log** now; the viewer comes in Phase 5.
+- **Auth.js v5 is still a beta release.** It is the version made for the App Router.

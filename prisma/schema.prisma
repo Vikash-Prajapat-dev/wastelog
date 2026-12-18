@@ -60,6 +60,7 @@ model User {
   passwordHash String  @map("password_hash")
   role         Role
   wardId       String? @map("ward_id")
+  sessionVersion Int   @default(0) @map("session_version")
   active       Boolean @default(true)
 
   ward              Ward?             @relation(fields: [wardId], references: [id])

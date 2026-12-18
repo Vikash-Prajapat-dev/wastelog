@@ -3,8 +3,116 @@
     "name": "WasteLog",
     "tagline": "Bio-medical waste register for hospitals and clinics"
   },
+  "nav": {
+    "home": "Home",
+    "hospital": "Hospital",
+    "wards": "Wards",
+    "categories": "Categories",
+    "users": "Users",
+    "signOut": "Sign out",
+    "language": "Language"
+  },
+  "login": {
+    "title": "Sign in",
+    "phone": "Phone number",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalid": "Wrong phone number or password.",
+    "rateLimited": "Too many failed attempts. Try again in 15 minutes."
+  },
+  "setup": {
+    "title": "Set up WasteLog",
+    "intro": "Create your hospital and the first admin. This screen appears only once.",
+    "submit": "Finish setup"
+  },
+  "fields": {
+    "hospitalName": "Hospital name",
+    "name": "Name",
+    "address": "Address",
+    "beds": "Number of beds",
+    "adminName": "Your name",
+    "phone": "Phone number",
+    "password": "Password (8 characters or more)",
+    "newPassword": "New password (leave empty to keep)",
+    "authorisationNo": "Authorisation number",
+    "authValidTo": "Authorisation valid until",
+    "cbwtfName": "Treatment facility (CBWTF) operator",
+    "cbwtfContact": "Operator contact",
+    "storageLimitHours": "Storage limit (hours)",
+    "retentionYears": "Keep records for (years)",
+    "kind": "Type",
+    "active": "Active",
+    "labelEn": "English label",
+    "labelHi": "Hindi label",
+    "colour": "Colour",
+    "role": "Role",
+    "wardId": "Ward (for ward staff)"
+  },
+  "roles": {
+    "ADMIN": "Admin",
+    "OFFICER": "BMW officer",
+    "WARD": "Ward staff",
+    "COLLECTOR": "Collector"
+  },
+  "kinds": {
+    "WARD": "Ward",
+    "OT": "Operation theatre",
+    "LAB": "Laboratory",
+    "LAUNDRY": "Laundry",
+    "KITCHEN": "Kitchen",
+    "OTHER": "Other"
+  },
+  "common": {
+    "save": "Save",
+    "add": "Add",
+    "saved": "Saved.",
+    "inactive": "Inactive",
+    "none": "None",
+    "print": "Print"
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Check these fields",
+    "DUPLICATE": "That value is already in use.",
+    "LAST_ADMIN": "Keep at least one active admin.",
+    "SETUP_DONE": "Setup is already complete.",
+    "UNAUTHENTICATED": "Your session ended. Sign in again.",
+    "FORBIDDEN": "Your role cannot do this.",
+    "NOT_FOUND": "Record not found.",
+    "CONFLICT": "Please try again.",
+    "generic": "Something went wrong. Try again."
+  },
   "home": {
-    "status": "The app is installed. Sign-in and data entry are not built yet.",
-    "health": "Check system health"
+    "welcome": "Welcome, {name}",
+    "yourWard": "Your ward: {ward}",
+    "entryLater": "Waste entry is not built yet."
+  },
+  "hospital": {
+    "title": "Hospital profile",
+    "expired": "The authorisation has expired."
+  },
+  "wards": {
+    "title": "Wards and waste points",
+    "add": "Add a ward or waste point",
+    "qrSheet": "Print QR stickers"
+  },
+  "qr": {
+    "title": "QR stickers",
+    "localhost": "These codes point to \"localhost\", so phones cannot open them. Set APP_URL to this computer's network address and restart.",
+    "scan": "Scan to log waste"
+  },
+  "categories": {
+    "title": "Waste categories"
+  },
+  "users": {
+    "title": "Users",
+    "add": "Add a user"
+  },
+  "scan": {
+    "otherWard": "This sticker belongs to another ward.",
+    "unknown": "This sticker is not in use."
+  },
+  "forbidden": {
+    "title": "Not allowed",
+    "text": "Your role cannot open this page."
   }
 }

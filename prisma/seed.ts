@@ -2,13 +2,13 @@ import { PrismaClient } from "@prisma/client";
 import { hash } from "bcryptjs";
 
 import {
-  DEMO_CATEGORIES,
   DEMO_WARDS,
   buildDemoActivity,
   daysBefore,
   startOfIstDay,
   type CategoryCode,
 } from "./demo-data";
+import { DEFAULT_CATEGORIES } from "./default-categories";
 
 const db = new PrismaClient();
 
@@ -45,7 +45,7 @@ async function main() {
       });
 
       const categories = new Map<CategoryCode, string>();
-      for (const category of DEMO_CATEGORIES) {
+      for (const category of DEFAULT_CATEGORIES) {
         const row = await tx.category.create({ data: category });
         categories.set(category.code, row.id);
       }
