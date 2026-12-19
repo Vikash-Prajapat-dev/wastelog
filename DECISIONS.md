@@ -53,3 +53,27 @@ Points the spec left open, and what was chosen.
 - **Wards and users are deactivated, never deleted**, so old records keep their names.
 - **Admin changes are written to the audit log** now; the viewer comes in Phase 5.
 - **Auth.js v5 is still a beta release.** It is the version made for the App Router.
+
+## Phase 3
+
+- **Shifts** are Morning 06:00-14:00, Evening 14:00-22:00 and Night 22:00-06:00.
+  The night shift belongs to the date it starts on. Daily totals still use the
+  calendar date, so after-midnight entries count on the next day.
+- **Sign-off records, it does not lock.** It stores who signed and what the shift
+  added up to. Later entries and corrections still count, and the screen shows
+  that the total has changed. Ward staff sign their own ward.
+- **Entry time is the server's clock.** Entries cannot be backdated, so a missed
+  weighing is logged when it is noticed.
+- **A correction** can change weight, bags and category, not ward or time. To move
+  an entry to another ward, correct it to 0 and log it again. Only the BMW officer
+  corrects, as the spec says, not the admin.
+- **One entry** is 1 g to 500 kg with 1 to 100 bags.
+- **Storage flag.** Assumes the oldest waste leaves first: whatever is on site
+  beyond what was logged within the limit must be older than the limit. Up to
+  0.5 kg difference is ignored. It depends on every weighing being logged.
+- **Storage log** covers yellow, red, white and blue, not general waste. A second
+  record for the same day replaces the first on screen; both are kept.
+- **Demo storage records** follow daily collection, so they do not match the
+  half-monthly demo pick-ups. To be settled with pick-ups in Phase 4.
+- **The nightly job** that stores flags arrives with backups in Phase 5. Until
+  then flags are worked out when the page is opened.

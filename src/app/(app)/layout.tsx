@@ -12,6 +12,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const t = await getTranslations();
   const links = [
     { href: "/home", label: t("nav.home") },
+    ...(user.role !== "COLLECTOR"
+      ? [
+          { href: "/entry", label: t("nav.entry") },
+          { href: "/today", label: t("nav.today") },
+        ]
+      : []),
+    ...(user.role === "OFFICER" || user.role === "ADMIN"
+      ? [{ href: "/storage", label: t("nav.storage") }]
+      : []),
     ...(user.role === "ADMIN"
       ? (["hospital", "wards", "categories", "users"] as const).map((page) => ({
           href: `/admin/${page}`,
@@ -22,9 +31,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <>
-      <header className="flex flex-wrap items-center gap-3 border-b border-border p-3 print:hidden">
-        <strong className="text-primary">{t("app.name")}</strong>
-        <nav className="flex flex-1 flex-wrap gap-1">
+      <header className="flex flex-wrap items-center gap-2 border-b border-border p-3 print:hidden">
+        <strong className="mr-auto text-primary md:mr-0">{t("app.name")}</strong>
+        <nav className="order-last flex w-full gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1 md:flex-wrap">
           {links.map((link) => (
             <Button key={link.href} asChild variant="ghost">
               <Link href={link.href}>{link.label}</Link>

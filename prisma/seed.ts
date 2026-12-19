@@ -98,6 +98,36 @@ async function main() {
         await tx.wasteEntry.createMany({ data: rows.slice(start, start + BATCH) });
       }
 
+      // Day-end storage for the last ten days: each day's own waste, except one
+      // day where older red waste was left behind, to show the flag.
+      const snapshots = [];
+      for (let ago = 1; ago <= 10; ago++) {
+        const from = startOfIstDay(now) - ago * 86_400_000;
+        const corrected = new Set(entries.map((entry) => entry.corrects));
+        const generatedOn = (code: CategoryCode, start: number) =>
+          entries.reduce(
+            (sum, entry, index) =>
+              !corrected.has(index) && entry.category === code &&
+              entry.at.getTime() >= start && entry.at.getTime() < start + 86_400_000
+                ? sum + entry.grams
+                : sum,
+            0,
+          );
+        for (const code of ["YELLOW", "RED", "WHITE", "BLUE"] as const) {
+          let grams = generatedOn(code, from);
+          if (ago === 3 && code === "RED") {
+            grams += generatedOn(code, from - 86_400_000) + generatedOn(code, from - 2 * 86_400_000);
+          }
+          snapshots.push({
+            date: new Date(from + 330 * 60_000),
+            categoryId: categoryId(code),
+            gramsStored: grams,
+            recordedById: officer.id,
+          });
+        }
+      }
+      await tx.storageSnapshot.createMany({ data: snapshots });
+
       for (const pickup of pickups) {
         await tx.pickup.create({
           data: {

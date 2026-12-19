@@ -5,11 +5,12 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { exactKg, kgToGrams } from "@/lib/totals";
 
 export interface Field {
   name: string;
   label: string;
-  type?: "text" | "tel" | "password" | "number" | "date" | "color" | "textarea" | "select" | "checkbox";
+  type?: "text" | "tel" | "password" | "number" | "date" | "color" | "textarea" | "select" | "checkbox" | "kg";
   defaultValue?: string | number | boolean | null;
   options?: ReadonlyArray<{ value: string; label: string }>;
   required?: boolean;
@@ -26,6 +27,7 @@ export function ApiForm({
   submitLabel,
   successHref,
   resetOnSuccess = false,
+  body: extra,
 }: {
   url: string;
   method: "POST" | "PATCH";
@@ -33,6 +35,8 @@ export function ApiForm({
   submitLabel: string;
   successHref?: string;
   resetOnSuccess?: boolean;
+  /** Sent with the fields, for values the user does not type. */
+  body?: Record<string, string>;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -53,12 +57,14 @@ export function ApiForm({
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    const body = Object.fromEntries(
-      fields.map((field) => [
-        field.name,
-        field.type === "checkbox" ? data.has(field.name) : String(data.get(field.name) ?? ""),
-      ]),
-    );
+    const value = (field: Field) => {
+      if (field.type === "checkbox") return data.has(field.name);
+      const text = String(data.get(field.name) ?? "");
+      // Typed kilograms are sent as whole grams; anything unreadable is refused by the server.
+      if (field.type === "kg") return text === "" ? "" : (kgToGrams(text) ?? "invalid");
+      return text;
+    };
+    const body = { ...extra, ...Object.fromEntries(fields.map((field) => [field.name, value(field)])) };
 
     setPending(true);
     setError(null);
@@ -100,7 +106,8 @@ export function ApiForm({
           name,
           required,
           className: inputClass,
-          defaultValue: defaultValue == null ? "" : String(defaultValue),
+          defaultValue:
+            defaultValue == null ? "" : type === "kg" ? exactKg(Number(defaultValue)) : String(defaultValue),
         };
         return (
           <label key={name} className="flex flex-col gap-1">
@@ -118,7 +125,8 @@ export function ApiForm({
             ) : (
               <input
                 {...shared}
-                type={type}
+                type={type === "kg" ? "text" : type}
+                inputMode={type === "kg" ? "decimal" : undefined}
                 className={type === "color" ? "h-10 w-20" : inputClass}
                 autoComplete={type === "password" ? "new-password" : "off"}
               />

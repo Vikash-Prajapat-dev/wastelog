@@ -31,6 +31,12 @@ enum CategoryCode {
   GENERAL
 }
 
+enum Shift {
+  MORNING
+  EVENING
+  NIGHT
+}
+
 enum IncidentKind {
   NEEDLE_STICK
   SHARPS_INJURY
@@ -66,6 +72,7 @@ model User {
   ward              Ward?             @relation(fields: [wardId], references: [id])
   entries           WasteEntry[]
   storageSnapshots  StorageSnapshot[]
+  signOffs          ShiftSignOff[]
   signedPickups     Pickup[]
   reportedIncidents Incident[]
   auditLogs         AuditLog[]
@@ -83,6 +90,7 @@ model Ward {
   users     User[]
   entries   WasteEntry[]
   incidents Incident[]
+  signOffs  ShiftSignOff[]
 
   @@map("wards")
 }
@@ -132,12 +140,32 @@ model StorageSnapshot {
   categoryId   String   @map("category_id")
   gramsStored  Int      @map("grams_stored")
   recordedById String   @map("recorded_by")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 
   category   Category @relation(fields: [categoryId], references: [id])
   recordedBy User     @relation(fields: [recordedById], references: [id])
 
   @@index([date, categoryId])
   @@map("storage_snapshots")
+}
+
+/// Append-only. Records what a shift's entries added up to when it was signed off.
+model ShiftSignOff {
+  id         String   @id @default(cuid())
+  wardId     String   @map("ward_id")
+  date       DateTime @db.Date
+  shift      Shift
+  signedById String   @map("signed_by")
+  signedAt   DateTime @default(now()) @map("signed_at") @db.Timestamptz(3)
+  entryCount Int      @map("entry_count")
+  totalGrams Int      @map("total_grams")
+
+  ward     Ward @relation(fields: [wardId], references: [id])
+  signedBy User @relation(fields: [signedById], references: [id])
+
+  @@unique([wardId, date, shift])
+  @@index([date])
+  @@map("shift_sign_offs")
 }
 
 model Pickup {

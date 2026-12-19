@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { SHIFTS } from "./totals";
+
 export const ROLES = ["ADMIN", "OFFICER", "WARD", "COLLECTOR"] as const;
 export const WARD_KINDS = ["WARD", "OT", "LAB", "LAUNDRY", "KITCHEN", "OTHER"] as const;
 
@@ -35,6 +37,47 @@ const isoDate = z
   .transform((value) => (value ? new Date(`${value}T00:00:00Z`) : null));
 
 const beds = z.coerce.number().int().min(0).max(100_000);
+
+// Whole grams. Strings must be digits, so an empty box never turns into zero.
+const grams = z
+  .union([z.number(), z.string().regex(/^\d+$/).transform(Number)])
+  .pipe(z.number().int().max(500_000));
+
+const bags = z.coerce.number().int().max(100);
+const day = z.iso.date();
+
+export const entryCreateSchema = z.object({
+  wardId: optionalText(50),
+  categoryId: text(50),
+  grams: grams.pipe(z.number().min(1)),
+  bags: bags.min(1),
+});
+
+export const correctionSchema = z.object({
+  categoryId: text(50),
+  grams: grams.pipe(z.number().min(0)),
+  bags: bags.min(0),
+  reason: text(300),
+});
+
+export const signOffSchema = z.object({
+  wardId: optionalText(50),
+  date: day,
+  shift: z.enum(SHIFTS),
+});
+
+// A box left empty means "not weighed", which differs from a weighed zero.
+const storedGrams = z
+  .union([z.literal(""), grams.pipe(z.number().min(0))])
+  .optional()
+  .transform((value) => (value === "" ? undefined : value));
+
+export const storageSchema = z
+  .object({ date: day, YELLOW: storedGrams, RED: storedGrams, WHITE: storedGrams, BLUE: storedGrams })
+  .refine((value) => [value.YELLOW, value.RED, value.WHITE, value.BLUE].some((g) => g !== undefined), {
+    path: ["YELLOW"],
+    message: "Enter at least one weight",
+  });
 
 export const setupSchema = z.object({
   hospitalName: text(200),
