@@ -113,7 +113,8 @@
     "ALREADY_SIGNED": "This shift is already signed off.",
     "NOT_STARTED": "That shift has not started.",
     "offline": "Could not reach the server. Check the list before trying again.",
-    "IN_FUTURE": "That date or time is in the future."
+    "IN_FUTURE": "That date or time is in the future.",
+    "DEMO_LOCKED": "This cannot be changed in the demo."
   },
   "home": {
     "welcome": "Welcome, {name}",
@@ -275,5 +276,170 @@
     "stale": "No backup since {when}. Check the backup service.",
     "none": "No backup has been made. Set BACKUP_PASSPHRASE and restart.",
     "warning": "Backups are not working. See the audit log screen."
+  },
+  "formInputs": {
+    "authorisedPerson": "Name of the authorised person (occupier or operator of facility)",
+    "correspondenceAddress": "Address for correspondence (if different)",
+    "phoneFax": "Tel. No, Fax No",
+    "email": "E-mail ID",
+    "website": "URL of website",
+    "gps": "GPS coordinates",
+    "ownership": "Ownership (State Government, Private, Semi Govt. or other)",
+    "consentValidTo": "Consents under Water Act and Air Act valid up to",
+    "nonBedded": "Non-bedded facility type (clinic, blood bank, laboratory, etc.)",
+    "licence": "Licence number and its date of expiry",
+    "storageSize": "On-site storage: size",
+    "storageCapacity": "On-site storage: capacity",
+    "storageProvision": "On-site storage: provision (cold storage or other)",
+    "vehicles": "Vehicles used for collection (leave empty to count from manifests)",
+    "recyclablesSold": "Recyclable waste sold to authorised recyclers after treatment, kg per annum",
+    "ashQuantity": "Incineration ash: quantity generated, kg",
+    "ashWhere": "Incineration ash: where disposed",
+    "sludgeQuantity": "ETP sludge: quantity generated, kg",
+    "sludgeWhere": "ETP sludge: where disposed",
+    "committee": "BMW management committee? (attach minutes of its meetings)",
+    "trainedInduction": "Personnel trained at the time of induction",
+    "untrained": "Personnel not undergone any training so far",
+    "manual": "Is a standard manual for training available?",
+    "trainingOther": "Training: any other information",
+    "personsAffected": "Persons affected by accidents (leave empty to count from the incident log)",
+    "fatality": "Any fatality occurred, details",
+    "airStandards": "Meeting incinerator air pollution standards? Times not met last year",
+    "onlineMonitoring": "Continuous online emission monitoring systems installed",
+    "liquidWaste": "Liquid waste generated and treatment methods. Times standards not met",
+    "disinfection": "Disinfection or sterilisation meeting log 4 standards? Times not met",
+    "otherInformation": "Any other relevant information (air pollution control devices)",
+    "equipmentUnits": "{name}: number of units",
+    "equipmentCapacity": "{name}: capacity, kg per day",
+    "equipmentQuantity": "{name}: quantity treated or disposed, kg per year"
+  },
+  "equipment": {
+    "0": "Incinerators",
+    "1": "Plasma Pyrolysis",
+    "2": "Autoclaves",
+    "3": "Microwave",
+    "4": "Hydroclave",
+    "5": "Shredder",
+    "6": "Needle tip cutter or destroyer",
+    "7": "Sharps encapsulation or concrete pit",
+    "8": "Deep burial pits",
+    "9": "Chemical disinfection",
+    "10": "Any other treatment equipment"
+  },
+  "auditActions": {
+    "CREATE": "Added",
+    "UPDATE": "Changed",
+    "RECORD": "Recorded",
+    "CORRECT": "Corrected",
+    "EXPORT": "Exported",
+    "SIGN_OFF": "Signed off",
+    "SETUP": "Set up",
+    "STORAGE_FLAG": "Storage over the limit"
+  },
+  "auditEntities": {
+    "waste_entry": "waste entry",
+    "user": "user",
+    "ward": "ward",
+    "annual_report": "annual report",
+    "waste": "waste entries",
+    "storage": "storage",
+    "hospital": "hospital",
+    "shift": "shift",
+    "category": "category",
+    "incident": "incident",
+    "pickup": "pick-up",
+    "training": "training"
+  },
+  "notFound": {
+    "title": "Page not found"
+  },
+  "demo": {
+    "banner": "Demo with sample data. Do not enter real records.",
+    "tryAs": "Try it as",
+    "password": "Or type a demo phone number with the password {password}."
+  },
+  "offline": {
+    "install": "To install: open the browser menu and choose Add to Home screen."
+  },
+  "landing": {
+    "signIn": "Sign in",
+    "hero": {
+      "title": "Your annual waste report, ready in one click.",
+      "text": "Free bio-medical waste register for hospitals and clinics.",
+      "demo": "Try the live demo",
+      "install": "Install free",
+      "preview": "The entry screen: colour buttons for each bag, a number keypad and a monthly trend"
+    },
+    "problem": {
+      "title": "The yearly scramble",
+      "text": "Health care facilities file an annual report, Form IV, with their state pollution control board by 30 June, covering the previous January to December. Adding up a year of paper sheets is slow, and a missing day can only be guessed.",
+      "link": "See Form IV as published by the Punjab board (PDF)"
+    },
+    "how": {
+      "title": "How it works",
+      "weigh": {
+        "title": "Weigh and tap",
+        "text": "Ward staff pick the bag colour, type the weight and save."
+      },
+      "pickup": {
+        "title": "Record pick-ups",
+        "text": "Note what the collector takes and see the difference from what was logged."
+      },
+      "print": {
+        "title": "Print the report",
+        "text": "The year's totals are already added up. Check, print and sign."
+      }
+    },
+    "features": {
+      "title": "What you get",
+      "qr": "A QR sticker for each ward opens quick entry on a phone",
+      "colours": "The colour categories: yellow, red, white, blue and general",
+      "manifests": "Pick-up manifests with a vehicle and driver log",
+      "logs": "Incident, needle-stick and staff training logs",
+      "perBed": "Kilograms per bed per day and a dashboard",
+      "formIv": "Totals laid out like Form IV, with CSV export",
+      "languages": "Screens in Hindi and English"
+    },
+    "audience": {
+      "title": "Who it is for",
+      "hospitals": "Hospitals",
+      "nursing": "Nursing homes",
+      "clinics": "Clinics",
+      "labs": "Laboratories",
+      "nurses": "Infection control nurses"
+    },
+    "privacy": {
+      "title": "No patient data. Runs on your own computer.",
+      "text": "WasteLog stores weights and staff records only. Installed in your hospital, it works over your local network without internet, and your data stays with you."
+    },
+    "install": {
+      "title": "Install free",
+      "needs": "You need a computer with 2 GB of memory, Git and Docker.",
+      "open": "Then open port 3010 on that computer and set up your hospital.",
+      "guide": "Read the administrator's guide"
+    },
+    "faq": {
+      "title": "Questions",
+      "free": {
+        "q": "Is it free?",
+        "a": "Yes. It is open source under the MIT licence."
+      },
+      "official": {
+        "q": "Is it the official form?",
+        "a": "No. It mirrors the fields of Form IV. Check it against your own state's current form before you submit."
+      },
+      "files": {
+        "q": "Does it file with the pollution board?",
+        "a": "No. You print or download the figures and submit them yourself."
+      },
+      "phone": {
+        "q": "Can ward staff use a phone?",
+        "a": "Yes. They scan the ward's QR sticker, or add WasteLog to the home screen."
+      }
+    },
+    "footer": {
+      "licence": "MIT licence",
+      "contact": "Contact: to be added"
+    }
   }
 }

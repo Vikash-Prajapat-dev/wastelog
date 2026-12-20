@@ -5,9 +5,9 @@ A free, open-source bio-medical waste register for Indian hospitals and clinics.
 WasteLog is a record-keeping aid. Check any report against your own state
 pollution control board's current Form IV.
 
-Status: in development. Daily logging, pick-ups, incidents, training, the
-dashboard, the Form IV annual report, CSV export, the audit log and backups
-work. The landing page, demo mode and offline app are not built yet.
+Status: in development. The register, reports, backups, landing page, Hindi
+screens and installable phone app work. The public demo does not reset itself
+yet.
 
 ## Run
 

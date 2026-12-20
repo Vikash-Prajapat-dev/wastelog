@@ -30,6 +30,8 @@ services:
       AUTH_SECRET: ${AUTH_SECRET:-}
       APP_URL: ${APP_URL:-http://localhost:3010}
       DEMO_MODE: ${DEMO_MODE:-false}
+      REPO_URL: ${REPO_URL:-}
+      DEMO_URL: ${DEMO_URL:-}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
       # Read only, to warn the admin when backups stop.
       BACKUP_DIR: /backups

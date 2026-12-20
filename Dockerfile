@@ -17,6 +17,7 @@ ENV NODE_ENV=production
 COPY --from=build /app/package.json /app/next.config.mjs ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/prisma ./prisma
+COPY --from=build /app/public ./public
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build /app/scripts ./scripts
 RUN mkdir /data && chown node:node /data

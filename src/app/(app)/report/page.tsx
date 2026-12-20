@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ApiForm, type Field } from "@/components/api-form";
 import { PrintButton } from "@/components/print-button";
 import { Button } from "@/components/ui/button";
-import { INPUT_GROUPS } from "@/lib/form-iv";
+import { INPUT_KEYS } from "@/lib/form-iv";
 import { annualReport, reportYears } from "@/lib/report-data";
 import { requirePageUser } from "@/lib/session";
 
@@ -16,6 +16,12 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
   // The report due by 30 June is for last year, so start there when it has records.
   const year = years.includes(asked) ? asked : (years[1] ?? years[0]!);
   const { rows, saved } = await annualReport(year);
+  const inputLabel = (name: string) => {
+    const equipment = /^eq(\d+)(Units|Capacity|Quantity)$/.exec(name);
+    return equipment
+      ? t(`formInputs.equipment${equipment[2]}`, { name: t(`equipment.${equipment[1]}`) })
+      : t(`formInputs.${name}`);
+  };
 
   return (
     <>
@@ -92,8 +98,8 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
           method="POST"
           submitLabel={t("common.save")}
           fields={[
-            ...INPUT_GROUPS.flatMap((group): Field[] =>
-              group.fields.map(([name, label]) => ({ name, label, defaultValue: saved.values[name] })),
+            ...INPUT_KEYS.map(
+              (name): Field => ({ name, label: inputLabel(name), defaultValue: saved.values[name] }),
             ),
             { name: "certifiedBy", label: t("report.certifiedBy"), defaultValue: saved.certifiedBy },
             { name: "certifiedOn", label: t("report.certifiedOn"), type: "date", defaultValue: saved.certifiedOn },

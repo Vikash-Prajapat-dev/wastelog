@@ -3,6 +3,7 @@ import { hash } from "bcryptjs";
 import { readBody, withRole } from "@/lib/api";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { refuseInDemo } from "@/lib/demo";
 import { publicUser } from "@/lib/users";
 import { userCreateSchema } from "@/lib/validation";
 
@@ -11,6 +12,7 @@ export const GET = withRole(["ADMIN"], () =>
 );
 
 export const POST = withRole(["ADMIN"], async ({ request, user }) => {
+  refuseInDemo();
   const { password, wardId, ...input } = await readBody(request, userCreateSchema);
   const passwordHash = await hash(password, 12);
 

@@ -135,6 +135,23 @@ Points the spec left open, and what was chosen.
 - **Retention.** WasteLog never deletes waste records, so the retention setting is
   met by keeping the database and its backups.
 
+## Phase 6
+
+- **Landing page** at `/`. Signed-in staff skip it and go to the app, and an empty
+  install still goes to setup.
+- **Links** to the code and the demo come from `REPO_URL` and `DEMO_URL`, and are
+  left out until set. The footer has no email address.
+- **Demo mode** (`DEMO_MODE=true`) shows a banner and one-tap sign-in, and blocks
+  changes to users and the hospital profile, since visitors share the accounts.
+- **The demo does not reset itself yet.** The spec asks for a nightly reset. It
+  needs a scheduled job that empties the database, which is not written.
+- **Installable app.** The service worker caches no records and no signed-in
+  pages. Browsers only allow it over HTTPS or on the server computer itself, so on
+  a plain `http://` hospital address a phone gets a home-screen shortcut without
+  the offline page. Nothing can be logged while the server is unreachable.
+- **Hindi** was written without a native reviewer. The printed Form IV stays in
+  English.
+
 ## Known issues
 
 - **Occasional React error #418** (page loading mismatch) in the browser console,

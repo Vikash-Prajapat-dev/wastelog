@@ -1,8 +1,10 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
 
 import { TooManyAttempts, signIn } from "@/lib/auth";
+import { DEMO_LOGINS, demoPassword, isDemo } from "@/lib/demo";
 import { safeNext } from "@/lib/safe-next";
 
 export type LoginState = { error: "invalid" | "rateLimited" } | null;
@@ -22,4 +24,11 @@ export async function logIn(_state: LoginState, formData: FormData): Promise<Log
     // A successful sign-in redirects by throwing.
     throw error;
   }
+}
+
+// Public, and only on the demo: signs in as one of the shared sample accounts.
+export async function demoLogIn(formData: FormData): Promise<void> {
+  const account = DEMO_LOGINS.find(({ phone }) => phone === formData.get("phone"));
+  if (!isDemo() || !account) redirect("/login");
+  await signIn("credentials", { phone: account.phone, password: demoPassword(), redirectTo: "/home" });
 }

@@ -37,7 +37,9 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               {formatDateTime(entry.at, locale)} · {entry.actor?.name ?? t("audit.system")}
             </p>
             <p className="font-medium">
-              {entry.action} {entry.entity}
+              {t.has(`auditActions.${entry.action}`) ? t(`auditActions.${entry.action}`) : entry.action}
+              {" · "}
+              {t.has(`auditEntities.${entry.entity}`) ? t(`auditEntities.${entry.entity}`) : entry.entity}
             </p>
             {entry.meta !== null && <p className="break-all text-muted-foreground">{JSON.stringify(entry.meta)}</p>}
           </li>

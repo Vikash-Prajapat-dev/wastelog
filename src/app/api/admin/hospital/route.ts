@@ -1,6 +1,7 @@
 import { ApiError, readBody, withRole } from "@/lib/api";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { refuseInDemo } from "@/lib/demo";
 import { hospitalSchema } from "@/lib/validation";
 
 async function findHospital() {
@@ -12,6 +13,7 @@ async function findHospital() {
 export const GET = withRole(["ADMIN"], () => findHospital());
 
 export const PATCH = withRole(["ADMIN"], async ({ request, user }) => {
+  refuseInDemo();
   const { storageLimitHours, retentionYears, ...profile } = await readBody(request, hospitalSchema);
   const { id } = await findHospital();
 

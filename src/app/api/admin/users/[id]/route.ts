@@ -3,10 +3,12 @@ import { hash } from "bcryptjs";
 import { ApiError, readBody, withRole } from "@/lib/api";
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { refuseInDemo } from "@/lib/demo";
 import { publicUser } from "@/lib/users";
 import { userUpdateSchema } from "@/lib/validation";
 
 export const PATCH = withRole(["ADMIN"], async ({ request, user, params }) => {
+  refuseInDemo();
   const { password, wardId, ...input } = await readBody(request, userUpdateSchema);
   const passwordHash = password ? await hash(password, 12) : undefined;
 
