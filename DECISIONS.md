@@ -77,3 +77,37 @@ Points the spec left open, and what was chosen.
   half-monthly demo pick-ups. To be settled with pick-ups in Phase 4.
 - **The nightly job** that stores flags arrives with backups in Phase 5. Until
   then flags are worked out when the page is opened.
+
+## Phase 4
+
+- **Permanent records.** Manifests, incidents and trainings work like waste
+  entries: a correction is a new record with a reason, and the database rejects
+  edits and deletes. A record entered by mistake can be cancelled, which is also
+  a correction and can be undone by another.
+- **Who does what** follows the spec's API table. Pick-ups and training are for
+  the BMW officer only, not the admin. Ward staff report incidents and see only
+  their own ward's. Only the officer corrects.
+- **Logged against collected.** Each category is compared with what was logged
+  since that category was last collected, up to the manifest's time. Leave a box
+  empty if a category was not taken; type 0 if it was weighed as nothing. Waste
+  the collector leaves behind shows as a surplus on the next manifest.
+- **Signatures** are typed names, as the spec says: the signed-in officer and the
+  collector's name. The printed manifest has lines to sign by hand.
+- **Vehicle and operator log** is built from the manifests (visits, weight,
+  drivers and collectors per vehicle). There is no separate vehicle register, as
+  the data model has no table for one.
+- **Staff ID** on an incident may not contain spaces, to stop a name being typed
+  there. Descriptions are free text: the screen asks for no patient details but
+  cannot enforce it.
+- **One manifest line** is at most 5,000 kg.
+- **Demo data** keeps the spec's 24 pick-ups a year. Its storage records are
+  illustrative and do not reconcile with those pick-ups.
+- **The pick-ups screen** shows the latest 12 manifests. Older ones are stored and
+  returned by `GET /api/pickups`, but cannot be corrected from the screen.
+
+## Known issues
+
+- **Occasional React error #418** (page loading mismatch) in the browser console,
+  about 2 to 8 loads in 100, on any screen including sign-in. React redraws the
+  page and carries on. It appears with browser extensions disabled; the cause is
+  not yet found. To be looked at with the Playwright tests in Phase 7.

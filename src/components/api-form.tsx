@@ -10,7 +10,7 @@ import { exactKg, kgToGrams } from "@/lib/totals";
 export interface Field {
   name: string;
   label: string;
-  type?: "text" | "tel" | "password" | "number" | "date" | "color" | "textarea" | "select" | "checkbox" | "kg";
+  type?: "text" | "tel" | "password" | "number" | "date" | "datetime-local" | "color" | "textarea" | "select" | "checkbox" | "kg";
   defaultValue?: string | number | boolean | null;
   options?: ReadonlyArray<{ value: string; label: string }>;
   required?: boolean;

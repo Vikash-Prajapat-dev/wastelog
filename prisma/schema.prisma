@@ -168,6 +168,7 @@ model ShiftSignOff {
   @@map("shift_sign_offs")
 }
 
+/// Append-only, as are its lines, incidents and trainings.
 model Pickup {
   id            String   @id @default(cuid())
   dateTime      DateTime @map("date_time") @db.Timestamptz(3)
@@ -176,6 +177,13 @@ model Pickup {
   collectorName String   @map("collector_name")
   signedById    String   @map("signed_by")
   notes         String?
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  correctsId       String?  @unique @map("corrects_id")
+  correctionReason String?  @map("correction_reason")
+  cancelled        Boolean  @default(false)
+
+  corrects    Pickup? @relation("PickupCorrection", fields: [correctsId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  correctedBy Pickup? @relation("PickupCorrection")
 
   signedBy User         @relation(fields: [signedById], references: [id])
   lines    PickupLine[]
@@ -206,6 +214,13 @@ model Incident {
   description  String
   actionTaken  String       @map("action_taken")
   reportedById String       @map("reported_by")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  correctsId       String?  @unique @map("corrects_id")
+  correctionReason String?  @map("correction_reason")
+  cancelled        Boolean  @default(false)
+
+  corrects    Incident? @relation("IncidentCorrection", fields: [correctsId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  correctedBy Incident? @relation("IncidentCorrection")
 
   ward       Ward? @relation(fields: [wardId], references: [id])
   reportedBy User  @relation(fields: [reportedById], references: [id])
@@ -221,6 +236,13 @@ model Training {
   trainer        String
   attendeesCount Int      @map("attendees_count")
   notes          String?
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  correctsId       String?  @unique @map("corrects_id")
+  correctionReason String?  @map("correction_reason")
+  cancelled        Boolean  @default(false)
+
+  corrects    Training? @relation("TrainingCorrection", fields: [correctsId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  correctedBy Training? @relation("TrainingCorrection")
 
   @@index([date])
   @@map("trainings")

@@ -21,6 +21,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ...(user.role === "OFFICER" || user.role === "ADMIN"
       ? [{ href: "/storage", label: t("nav.storage") }]
       : []),
+    ...(user.role === "OFFICER" ? [{ href: "/pickups", label: t("nav.pickups") }] : []),
+    ...(user.role === "OFFICER" || user.role === "WARD"
+      ? [{ href: "/incidents", label: t("nav.incidents") }]
+      : []),
+    ...(user.role === "OFFICER" ? [{ href: "/trainings", label: t("nav.trainings") }] : []),
     ...(user.role === "ADMIN"
       ? (["hospital", "wards", "categories", "users"] as const).map((page) => ({
           href: `/admin/${page}`,

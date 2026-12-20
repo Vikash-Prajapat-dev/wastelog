@@ -6,8 +6,8 @@ WasteLog is a record-keeping aid. Check any report against your own state
 pollution control board's current Form IV.
 
 Status: in development. Sign-in, setup, wards with QR stickers, daily entry,
-shift sign-off, corrections and the storage log work. Pick-ups and reports are
-not built yet.
+shift sign-off, corrections, the storage log, pick-up manifests, incidents and
+the training log work. Dashboards and reports are not built yet.
 
 ## Run
 

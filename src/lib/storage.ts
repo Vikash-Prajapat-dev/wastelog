@@ -5,6 +5,7 @@ export const TOLERANCE_GRAMS = 500;
 
 /** The 48 hour rule is about bio-medical waste, so general waste is not stored here. */
 export const STORED_CATEGORIES = ["YELLOW", "RED", "WHITE", "BLUE"] as const;
+export type StoredCategory = (typeof STORED_CATEGORIES)[number];
 
 /**
  * Assumes the oldest waste leaves first. Then anything on site beyond what was

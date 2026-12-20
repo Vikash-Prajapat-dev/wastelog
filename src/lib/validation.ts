@@ -79,6 +79,95 @@ export const storageSchema = z
     message: "Enter at least one weight",
   });
 
+// A date and time typed on the screen, which is always Indian time.
+const istDateTime = z.iso
+  .datetime({ local: true, precision: -1 })
+  .refine((value) => !value.endsWith("Z"))
+  .transform((value) => new Date(`${value}:00+05:30`));
+
+// Manifests, incidents and trainings are corrected by sending the whole record again.
+const correctionFields = {
+  correctsId: optionalText(50),
+  reason: optionalText(300),
+  cancelled: z.boolean().default(false),
+};
+const correctionRule = (record: { correctsId: string | null; reason: string | null }) =>
+  record.correctsId === null || record.reason !== null;
+const correctionRuleError = { path: ["reason"], message: "Say why" };
+const cancelRule = (record: { correctsId: string | null; cancelled: boolean }) =>
+  !record.cancelled || record.correctsId !== null;
+const cancelRuleError = { path: ["cancelled"], message: "Only a saved record can be cancelled" };
+
+// A pick-up can carry several weeks of waste, so the limit is higher than for one entry.
+const collectedGrams = z
+  .union([
+    z.literal(""),
+    z
+      .union([z.number(), z.string().regex(/^\d+$/).transform(Number)])
+      .pipe(z.number().int().min(0).max(5_000_000)),
+  ])
+  .optional()
+  .transform((value) => (value === "" ? undefined : value));
+
+export const pickupSchema = z
+  .object({
+    at: istDateTime,
+    vehicleNo: text(20).transform((value) => value.toUpperCase().replace(/\s+/g, " ")),
+    driverName: text(100),
+    collectorName: text(100),
+    notes: optionalText(500),
+    YELLOW: collectedGrams,
+    RED: collectedGrams,
+    WHITE: collectedGrams,
+    BLUE: collectedGrams,
+    ...correctionFields,
+  })
+  .refine((value) => [value.YELLOW, value.RED, value.WHITE, value.BLUE].some((g) => g !== undefined), {
+    path: ["YELLOW"],
+    message: "Enter at least one weight",
+  })
+  .refine(correctionRule, correctionRuleError)
+  .refine(cancelRule, cancelRuleError);
+
+export const INCIDENT_KINDS = [
+  "NEEDLE_STICK",
+  "SHARPS_INJURY",
+  "SPILL",
+  "MIXING_ERROR",
+  "OTHER",
+] as const;
+
+export const incidentSchema = z
+  .object({
+    at: istDateTime,
+    wardId: optionalText(50),
+    kind: z.enum(INCIDENT_KINDS),
+    // No spaces, so a person's name is not typed here by habit.
+    staffRef: z
+      .string()
+      .trim()
+      .regex(/^[A-Za-z0-9/_-]{0,20}$/)
+      .nullish()
+      .transform((value) => value || null),
+    description: text(1000),
+    actionTaken: text(1000),
+    ...correctionFields,
+  })
+  .refine(correctionRule, correctionRuleError)
+  .refine(cancelRule, cancelRuleError);
+
+export const trainingSchema = z
+  .object({
+    date: day,
+    topic: text(200),
+    trainer: text(100),
+    attendeesCount: z.coerce.number().int().min(1).max(10_000),
+    notes: optionalText(500),
+    ...correctionFields,
+  })
+  .refine(correctionRule, correctionRuleError)
+  .refine(cancelRule, cancelRuleError);
+
 export const setupSchema = z.object({
   hospitalName: text(200),
   address: text(500),

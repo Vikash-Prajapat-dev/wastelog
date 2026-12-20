@@ -24,6 +24,11 @@ export default async function HomePage() {
           <Button asChild variant="outline" className="h-16 text-xl">
             <Link href="/today">{t("nav.today")}</Link>
           </Button>
+          {user.role !== "ADMIN" && (
+            <Button asChild variant="outline" className="h-16 text-xl">
+              <Link href="/incidents">{t("home.reportIncident")}</Link>
+            </Button>
+          )}
         </>
       )}
     </>

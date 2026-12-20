@@ -13,7 +13,10 @@
     "language": "Language",
     "entry": "Log waste",
     "today": "Today",
-    "storage": "Storage"
+    "storage": "Storage",
+    "pickups": "Pick-ups",
+    "incidents": "Incidents",
+    "trainings": "Training"
   },
   "login": {
     "title": "Sign in",
@@ -54,7 +57,21 @@
     "bags": "Bags",
     "grams": "Weight (kg)",
     "reason": "Reason for correction",
-    "date": "Date"
+    "date": "Date",
+    "at": "Date and time",
+    "vehicleNo": "Vehicle number",
+    "driverName": "Driver's name",
+    "collectorName": "Collector's name (signature)",
+    "notes": "Notes",
+    "incidentKind": "What happened",
+    "staffRef": "Staff ID (not a name)",
+    "description": "Description",
+    "actionTaken": "Action taken",
+    "topic": "Topic",
+    "trainer": "Trainer",
+    "attendeesCount": "Number trained",
+    "cancelled": "Cancel this record (it was entered by mistake)",
+    "ward": "Ward"
   },
   "roles": {
     "ADMIN": "Admin",
@@ -89,14 +106,16 @@
     "CONFLICT": "Please try again.",
     "generic": "Something went wrong. Try again.",
     "INACTIVE": "That ward or category is switched off.",
-    "ALREADY_CORRECTED": "This entry has already been corrected.",
+    "ALREADY_CORRECTED": "This record has already been corrected.",
     "ALREADY_SIGNED": "This shift is already signed off.",
     "NOT_STARTED": "That shift has not started.",
-    "offline": "Could not reach the server. Check the list before trying again."
+    "offline": "Could not reach the server. Check the list before trying again.",
+    "IN_FUTURE": "That date or time is in the future."
   },
   "home": {
     "welcome": "Welcome, {name}",
-    "yourWard": "Your ward: {ward}"
+    "yourWard": "Your ward: {ward}",
+    "reportIncident": "Report a needle stick or spill"
   },
   "hospital": {
     "title": "Hospital profile",
@@ -163,5 +182,53 @@
     "history": "Last 14 days",
     "empty": "Nothing recorded yet.",
     "overdue": "About {kg} kg has been stored longer than {hours} hours."
+  },
+  "records": {
+    "empty": "Nothing recorded yet.",
+    "correct": "Correct or cancel",
+    "restore": "Restore or correct",
+    "replaced": "Corrected",
+    "cancelled": "Cancelled",
+    "because": "Correction: {reason}"
+  },
+  "pickups": {
+    "title": "Waste pick-ups",
+    "intro": "Weigh what the collector takes. Leave a box empty if that category was not collected. Saving signs the manifest in your name.",
+    "sign": "Sign and save manifest",
+    "history": "Manifests",
+    "weight": "{category}: kg collected",
+    "category": "Category",
+    "collected": "Collected",
+    "logged": "Logged",
+    "difference": "Difference",
+    "notCollected": "Not collected",
+    "people": "Driver: {driver} · Collector: {collector} · Signed: {officer}",
+    "manifest": "Pick-up manifest",
+    "vehicles": "Vehicle and driver log",
+    "visits": "{count, plural, one {# visit} other {# visits}}, {kg} kg in all, last {last}",
+    "operators": "Drivers: {drivers} · Collectors: {collectors}",
+    "authorisation": "Authorisation number",
+    "facility": "Treatment facility",
+    "officerSignature": "BMW officer"
+  },
+  "incidents": {
+    "title": "Incidents and injuries",
+    "privacy": "Do not write any patient's name or details.",
+    "history": "Incident log",
+    "noWard": "Not in a ward",
+    "reportedBy": "Reported by {name}",
+    "action": "Action: {text}"
+  },
+  "incidentKinds": {
+    "NEEDLE_STICK": "Needle-stick injury",
+    "SHARPS_INJURY": "Sharps injury",
+    "SPILL": "Spill",
+    "MIXING_ERROR": "Waste in the wrong bin",
+    "OTHER": "Other"
+  },
+  "trainings": {
+    "title": "Staff training",
+    "history": "Training log",
+    "summary": "Trainer: {trainer} · {count} trained"
   }
 }
