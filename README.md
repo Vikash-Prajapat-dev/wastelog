@@ -5,8 +5,7 @@ A free, open-source bio-medical waste register for Indian hospitals and clinics.
 WasteLog is a record-keeping aid. Check any report against your own state
 pollution control board's current Form IV.
 
-Status: in development. The public demo is not online yet, and it has no nightly
-reset.
+Status: in development.
 
 ## What it does
 
@@ -53,10 +52,12 @@ the password `wastelog-demo` (or your `SEED_PASSWORD`).
 | `DATABASE_URL` | A PostgreSQL 16 database used only for the demo |
 | `AUTH_SECRET` | 32 random bytes |
 | `DEMO_MODE` | `true` (shows the demo banner and locks account changes) |
+| `CRON_SECRET` | At least 16 random characters; lets the nightly reset run |
 | `REPO_URL` | Address of the public repository |
 
-The demo does not reset itself, so visitors' entries stay until the database is
-rebuilt.
+The demo resets itself every night at about 02:00 India time (`vercel.json`): it
+**empties the database** and loads the invented hospital again. It refuses to run
+unless `DEMO_MODE=true` and the database is empty or holds that hospital.
 
 ## Develop
 

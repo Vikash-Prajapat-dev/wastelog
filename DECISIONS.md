@@ -143,8 +143,7 @@ Points the spec left open, and what was chosen.
   left out until set. The footer has no email address.
 - **Demo mode** (`DEMO_MODE=true`) shows a banner and one-tap sign-in, and blocks
   changes to users and the hospital profile, since visitors share the accounts.
-- **The demo does not reset itself yet.** The spec asks for a nightly reset. It
-  needs a scheduled job that empties the database, which is not written.
+- **Nightly demo reset** (built in Phase 8) is described below.
 - **Installable app.** The service worker caches no records and no signed-in
   pages. Browsers only allow it over HTTPS or on the server computer itself, so on
   a plain `http://` hospital address a phone gets a home-screen shortcut without
@@ -162,9 +161,19 @@ Points the spec left open, and what was chosen.
   run on GitHub, as there is no remote yet.
 - **Lighthouse is not part of CI.** Scores on the development PC vary too much to
   gate on. Measure the landing page once it is deployed.
-- **Not built:** the demo nightly reset, and export or deletion of one staff
-  member's data on request (spec section 8). Deletion conflicts with records
-  that must be kept, so it needs a decision first.
+- **Not built:** export or deletion of one staff member's data on request (spec
+  section 8). Deletion conflicts with records that must be kept, so it needs a
+  decision first.
+
+## Phase 8
+
+- **Nightly demo reset** (agreed with the owner). `GET /api/demo/reset` empties
+  every table and seeds the invented hospital again, in one transaction. It is
+  the one route that deletes records, so it needs `DEMO_MODE=true`, a
+  `CRON_SECRET` in place of a role (the scheduler has no user), and a database
+  that is empty or holds the demo hospital. The append-only rules for rows are
+  unchanged.
+- **Demo region** is Singapore, to sit beside the database.
 
 ## Known issues
 
