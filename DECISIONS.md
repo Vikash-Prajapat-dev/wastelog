@@ -157,8 +157,7 @@ Points the spec left open, and what was chosen.
   3110, database in memory). They set up a hospital from empty, so they never
   touch a real register and need a restart before each run.
 - **CI** runs type check, unit tests, build, browser tests, the demo seed and a
-  Docker Compose start. It has been rehearsed step by step on a PC but has not
-  run on GitHub, as there is no remote yet.
+  Docker Compose start on every push.
 - **Lighthouse is not part of CI.** Scores on the development PC vary too much to
   gate on. Measure the landing page once it is deployed.
 - **Not built:** export or deletion of one staff member's data on request (spec
