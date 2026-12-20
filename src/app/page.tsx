@@ -144,7 +144,11 @@ export default async function LandingPage() {
             </a>
           )}
           <span>{t("footer.licence")}</span>
-          <span>{t("footer.contact")}</span>
+          {repo && (
+            <a href={`${repo}/issues`} className="underline">
+              {t("footer.contact")}
+            </a>
+          )}
         </div>
       </footer>
     </>
