@@ -5,9 +5,9 @@ A free, open-source bio-medical waste register for Indian hospitals and clinics.
 WasteLog is a record-keeping aid. Check any report against your own state
 pollution control board's current Form IV.
 
-Status: in development. Sign-in, setup, wards with QR stickers, daily entry,
-shift sign-off, corrections, the storage log, pick-up manifests, incidents and
-the training log work. Dashboards and reports are not built yet.
+Status: in development. Daily logging, pick-ups, incidents, training, the
+dashboard, the Form IV annual report, CSV export, the audit log and backups
+work. The landing page, demo mode and offline app are not built yet.
 
 ## Run
 
@@ -28,6 +28,28 @@ Only for trying the app out, on an empty database, never on a real register
 
 ```
 docker compose exec app npx prisma db seed
+```
+
+## Backups
+
+Set `BACKUP_PASSPHRASE` in `.env` and run `docker compose up -d`. An encrypted
+copy of the database is then written to the `backups` folder every night and
+kept for 14 days. Without a passphrase no backup is made. Keep the passphrase,
+and a copy of the backups, somewhere other than this computer.
+
+Back up now:
+
+```
+docker compose run --rm backup /scripts/backup.sh now
+```
+
+Restore on a new computer (or after `docker compose down -v`), into an empty
+database. Put the file in `backups` and set the same passphrase first:
+
+```
+docker compose up -d db
+docker compose run --rm backup /scripts/restore.sh <file name>
+docker compose up -d
 ```
 
 ## Develop

@@ -72,7 +72,9 @@ export function withRole(
         throw new ApiError(403, "FORBIDDEN", "Your role cannot do this");
       }
       const params = (await context?.params) ?? {};
-      return NextResponse.json(await handler({ request, user, params }));
+      const result = await handler({ request, user, params });
+      // A handler may build its own response, for a file download.
+      return result instanceof Response ? result : NextResponse.json(result);
     } catch (error) {
       return toErrorResponse(error);
     }

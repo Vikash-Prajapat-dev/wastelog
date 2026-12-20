@@ -16,7 +16,10 @@
     "storage": "Storage",
     "pickups": "Pick-ups",
     "incidents": "Incidents",
-    "trainings": "Training"
+    "trainings": "Training",
+    "dashboard": "Dashboard",
+    "report": "Annual report",
+    "audit": "Audit log"
   },
   "login": {
     "title": "Sign in",
@@ -230,5 +233,47 @@
     "title": "Staff training",
     "history": "Training log",
     "summary": "Trainer: {trainer} · {count} trained"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "biomedical": "Bio-medical waste",
+    "perBed": "Per bed per day",
+    "general": "General waste",
+    "today": "Bio-medical today",
+    "covers": "Records from {from} to {to}. {beds} beds.",
+    "trend": "Last {days} days",
+    "split": "By category in {year}",
+    "monthly": "Month by month, {year}",
+    "inKg": "All figures in kg",
+    "month": "Month",
+    "total": "Total",
+    "redShare": "Red share by ward, last {days} days",
+    "redHint": "A high share can mean other waste is going into the red bag.",
+    "export": "Download entries (CSV)",
+    "from": "From",
+    "to": "To",
+    "download": "Download"
+  },
+  "report": {
+    "title": "Annual report (Form IV)",
+    "note": "This mirrors the fields of the state pollution control board's Form IV. Check it against your own state's current form before you submit it.",
+    "unfinished": "This year is not over, so these figures will still change.",
+    "csv": "Download CSV",
+    "details": "Details for {year}",
+    "copied": "Copied from {year}. Check them and save.",
+    "certifiedBy": "Name of the head of the institution",
+    "certifiedOn": "Date of certification",
+    "certifiedPlace": "Place"
+  },
+  "audit": {
+    "title": "Audit log",
+    "system": "WasteLog",
+    "older": "Older"
+  },
+  "backup": {
+    "ok": "Last backup {when}. {count} kept.",
+    "stale": "No backup since {when}. Check the backup service.",
+    "none": "No backup has been made. Set BACKUP_PASSPHRASE and restart.",
+    "warning": "Backups are not working. See the audit log screen."
   }
 }

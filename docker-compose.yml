@@ -31,10 +31,13 @@ services:
       APP_URL: ${APP_URL:-http://localhost:3010}
       DEMO_MODE: ${DEMO_MODE:-false}
       SEED_PASSWORD: ${SEED_PASSWORD:-}
+      # Read only, to warn the admin when backups stop.
+      BACKUP_DIR: /backups
     ports:
       - "3010:3010"
     volumes:
       - app-data:/data
+      - ./backups:/backups:ro
     healthcheck:
       test:
         - CMD
@@ -45,6 +48,25 @@ services:
       timeout: 5s
       retries: 10
       start_period: 30s
+
+  # Nightly encrypted copy of the database in ./backups, kept for 14 days.
+  backup:
+    build:
+      context: .
+      dockerfile: Dockerfile.backup
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: wastelog
+      PGPASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      PGDATABASE: wastelog
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      TZ: IST-5:30
+    volumes:
+      - ./backups:/backups
 
 volumes:
   db-data:

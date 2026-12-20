@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-import { SHIFTS } from "./totals";
+import { INPUT_KEYS } from "./form-iv";
+import { istDate, SHIFTS } from "./totals";
 
 export const ROLES = ["ADMIN", "OFFICER", "WARD", "COLLECTOR"] as const;
 export const WARD_KINDS = ["WARD", "OT", "LAB", "LAUNDRY", "KITCHEN", "OTHER"] as const;
@@ -167,6 +168,29 @@ export const trainingSchema = z
   })
   .refine(correctionRule, correctionRuleError)
   .refine(cancelRule, cancelRuleError);
+
+export const annualSchema = z.object({
+  ...Object.fromEntries(INPUT_KEYS.map((key) => [key, optionalText(500)])),
+  certifiedBy: optionalText(100),
+  certifiedOn: isoDate,
+  certifiedPlace: optionalText(100),
+});
+
+/** ?year=2026, defaulting to the current year in India. */
+export function queryYear(request: Request): number {
+  const text = new URL(request.url).searchParams.get("year") ?? istDate(new Date()).slice(0, 4);
+  return z.coerce.number().int().min(2000).max(2100).parse(text);
+}
+
+/** ?from=&to=, defaulting to the current year so far. */
+export function queryRange(request: Request) {
+  const query = new URL(request.url).searchParams;
+  const today = istDate(new Date());
+  return z
+    .object({ from: day, to: day })
+    .refine((range) => range.from <= range.to, { path: ["to"], message: "Ends before it starts" })
+    .parse({ from: query.get("from") || `${today.slice(0, 4)}-01-01`, to: query.get("to") || today });
+}
 
 export const setupSchema = z.object({
   hospitalName: text(200),

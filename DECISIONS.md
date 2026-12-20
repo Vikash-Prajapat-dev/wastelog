@@ -105,6 +105,36 @@ Points the spec left open, and what was chosen.
 - **The pick-ups screen** shows the latest 12 manifests. Older ones are stored and
   returned by `GET /api/pickups`, but cannot be corrected from the screen.
 
+## Phase 5
+
+- **Form IV** follows the Punjab board's copy that the spec links, in English,
+  since that is what a board receives. The rest of the screen is translated.
+  Sections for treatment facilities (3 and 5(vii)) are marked not applicable.
+- **What is counted and what is typed.** Waste weights, beds, authorisation,
+  facility operator, vehicles, trainings, people trained and accidents come from
+  the register. Everything else is typed once a year. Occupier, storage and
+  equipment details are copied from the year before for checking.
+- **Accidents** are needle-stick, sharps, spill and "other" incidents, not waste
+  in the wrong bin. **Persons affected** counts each staff ID once, and each
+  injury without an ID as one person. Both figures can be overridden or checked.
+- **Monthly average** is the annual weight divided by the months the register
+  covers in that year. **Kg per bed per day** is bio-medical waste only, over the
+  days covered, using the bed count now on the hospital profile.
+- **The CSV** lists every entry. Its `counted_grams` column is 0 for corrected
+  entries, so it adds up to the report to the gram.
+- **Charts** leave out general waste, which is far heavier than the rest. They use
+  the legal bag colours, outlined and labelled because white and yellow are faint.
+- **Admins** can see the dashboard and report and export them; only the admin sees
+  the audit log.
+- **Audit log** records changes, exports and storage flags, not sign-ins or
+  page views. The database rejects edits to it.
+- **Storage flags** are checked hourly while the app runs, not once a night, so a
+  computer switched off at night still records them.
+- **Backups** are GPG-encrypted (AES-256) `pg_dump` files. They sit on the same
+  computer until someone copies them elsewhere.
+- **Retention.** WasteLog never deletes waste records, so the retention setting is
+  met by keeping the database and its backups.
+
 ## Known issues
 
 - **Occasional React error #418** (page loading mismatch) in the browser console,

@@ -1,0 +1,5 @@
+FROM postgres:16-alpine
+RUN apk add --no-cache gnupg
+COPY scripts/backup.sh scripts/restore.sh /scripts/
+ENTRYPOINT ["sh"]
+CMD ["/scripts/backup.sh"]
