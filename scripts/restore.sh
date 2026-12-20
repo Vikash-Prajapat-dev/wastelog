@@ -12,7 +12,7 @@ file="/backups/${1:?Give the backup file name, as listed in the backups folder}"
 tables=$(psql -tAc "select count(*) from information_schema.tables where table_schema = 'public'")
 if [ "$tables" != "0" ]; then
   echo "The database $PGDATABASE is not empty, so nothing was changed." >&2
-  echo "Restore only into a new, empty database. See the README." >&2
+  echo "Restore only into a new, empty database. See ADMIN_GUIDE.md." >&2
   exit 1
 fi
 

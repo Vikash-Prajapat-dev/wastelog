@@ -7,3 +7,7 @@ node_modules
 *.tsbuildinfo
 coverage
 backups
+e2e
+playwright-report
+test-results
+playwright.config.ts

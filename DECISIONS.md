@@ -152,9 +152,23 @@ Points the spec left open, and what was chosen.
 - **Hindi** was written without a native reviewer. The printed Form IV stays in
   English.
 
+## Phase 7
+
+- **Browser tests use their own copy of the app** (`docker-compose.e2e.yml`, port
+  3110, database in memory). They set up a hospital from empty, so they never
+  touch a real register and need a restart before each run.
+- **CI** runs type check, unit tests, build, browser tests, the demo seed and a
+  Docker Compose start. It has been rehearsed step by step on a PC but has not
+  run on GitHub, as there is no remote yet.
+- **Lighthouse is not part of CI.** Scores on the development PC vary too much to
+  gate on. Measure the landing page once it is deployed.
+- **Not built:** the demo nightly reset, and export or deletion of one staff
+  member's data on request (spec section 8). Deletion conflicts with records
+  that must be kept, so it needs a decision first.
+
 ## Known issues
 
-- **Occasional React error #418** (page loading mismatch) in the browser console,
-  about 2 to 8 loads in 100, on any screen including sign-in. React redraws the
-  page and carries on. It appears with browser extensions disabled; the cause is
-  not yet found. To be looked at with the Playwright tests in Phase 7.
+- **React error #418** (page loading mismatch) was seen in earlier phases, about
+  2 to 8 loads in 100. In Phase 7 it did not appear in 450 page loads or in the
+  browser tests. The cause was never found, so it may come back; the browser
+  tests note it without failing.

@@ -1,0 +1,37 @@
+# A throwaway copy of the app for the browser tests. Its database lives in
+# memory, so it is empty each time and never touches your records.
+name: wastelog-e2e
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wastelog
+      POSTGRES_PASSWORD: e2e-only
+      POSTGRES_DB: wastelog
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wastelog -d wastelog"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    image: wastelog-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://wastelog:e2e-only@db:5432/wastelog
+      AUTH_SECRET: e2e-only-secret-not-for-real-use-0123456789
+    ports:
+      - "127.0.0.1:3110:3010"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3010/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+      interval: 3s
+      retries: 40
