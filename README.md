@@ -5,7 +5,9 @@ A free, open-source bio-medical waste register for Indian hospitals and clinics.
 WasteLog is a record-keeping aid. Check any report against your own state
 pollution control board's current Form IV.
 
-Status: in development.
+**Live demo (invented data, resets nightly):** https://wastelog-chi.vercel.app
+
+Status: in development. Not yet tried in a real hospital.
 
 ## What it does
 
